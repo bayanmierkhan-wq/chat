@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Simple JS Chat</title>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #fafafa;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container { display: flex; align-items: center; }
+
+        .phone {
+            width: 280px;
+            height: 550px;
+            background: white;
+            padding: 10px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-right: 50px;
+        }
+
+        .screen {
+            background-color: #f5f3f7;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(to bottom, #e942ff, #8d39ff);
+            padding: 30px 15px 15px;
+            color: white;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .msg {
+            font-size: 10px;
+            padding: 8px;
+            margin-bottom: 8px;
+            max-width: 80%;
+            border-radius: 10px;
+        }
+
+        .left { background: #ede5f4; color: #724185; align-self: flex-start; }
+        .right { background: white; color: #6e5d7e; align-self: flex-end; margin-left: auto; }
+
+        .footer {
+            padding: 10px;
+            background: white;
+            display: flex;
+            gap: 5px;
+        }
+
+        input {
+            flex: 1;
+            border: 1px solid #eee;
+            padding: 5px 10px;
+            border-radius: 15px;
+            outline: none;
+            font-size: 10px;
+        }
+
+        button {
+            background: #3e2753;
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .right-text { width: 400px; }
+        .right-text h1 { color: #3e2753; font-size: 40px; margin-bottom: 15px; }
+        .right-text p { color: #a39daa; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="phone">
+            <div class="screen">
+                <div class="header">
+                    <p style="font-size: 12px; font-weight: bold;">Samuel Green</p>
+                    <p style="font-size: 9px; opacity: 0.8;">Available to Walk</p>
+                </div>
+
+                <div class="chat-box" id="box">
+                    <div class="msg left">That sounds great. I'd be happy with that</div>
+                    <div class="msg right">Here a few pictures. She is a happy girl</div>
+                    <div class="msg right">Can you make it</div>
+                    <div class="msg left">She looks so happy!</div>
+                </div>
+
+                <div class="footer">
+                    <input type="text" id="pole" placeholder="Type here...">
+                    <button id="knopka">❯</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-text">
+            <h1>Simple booking</h1>
+            <p>Stay in touch with our dog walkers through the chat interface. This makes it easy to discuss arrangements and make bookings.</p>
+        </div>
+    </div>
+
+    <script>
+        var chatContainer = document.getElementById('box');
+        var inputPole = document.getElementById('pole');
+        var btn = document.getElementById('knopka');
+
+        btn.onclick = function() {
+            var text = inputPole.value;
+
+            if (text != "") {
+                var novoеSobshenie = document.createElement('div');
+                    novoеSobshenie.className = "msg right";
+                novoеSobshenie.innerHTML = text;
+                chatContainer.appendChild(novoеSobshenie);
+                inputPole.value = "";          
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        };
+    </script>
+
+</body>
+</html>
